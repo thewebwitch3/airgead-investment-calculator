@@ -12,23 +12,23 @@ Date: August 2026
 <h1>Airgead Investment Calculator 💰</h1>
 
 <p>
-   <a href="https://github.com/apursley2012/airgead-investment-calculator/stargazers">
-      <img src="https://img.shields.io/github/stars/apursley2012/airgead-investment-calculator?style=for-the-badge&amp;logo=github&amp;label=Stars" alt="Stars">
+   <a href="https://github.com/thewebwitch3/airgead-investment-calculator/stargazers">
+      <img src="https://img.shields.io/github/stars/thewebwitch3/airgead-investment-calculator?style=for-the-badge&amp;logo=github&amp;label=Stars" alt="Stars">
    </a> 
-   <a href="https://github.com/apursley2012/airgead-investment-calculator/forks">
-      <img src="https://img.shields.io/github/forks/apursley2012/airgead-investment-calculator?style=for-the-badge&amp;logo=github&amp;label=Forks" alt="Forks">
+   <a href="https://github.com/thewebwitch3/airgead-investment-calculator/forks">
+      <img src="https://img.shields.io/github/forks/thewebwitch3/airgead-investment-calculator?style=for-the-badge&amp;logo=github&amp;label=Forks" alt="Forks">
    </a> 
-   <a href="https://github.com/apursley2012/airgead-investment-calculator/issues">
-      <img src="https://img.shields.io/github/issues/apursley2012/airgead-investment-calculator?style=for-the-badge&amp;logo=github&amp;label=Issues" alt="Issues">
+   <a href="https://github.com/thewebwitch3/airgead-investment-calculator/issues">
+      <img src="https://img.shields.io/github/issues/thewebwitch3/airgead-investment-calculator?style=for-the-badge&amp;logo=github&amp;label=Issues" alt="Issues">
    </a>
-   <a href="https://github.com/apursley2012/airgead-investment-calculator/commits">
-      <img src="https://img.shields.io/github/last-commit/apursley2012/airgead-investment-calculator?style=for-the-badge&amp;logo=git&amp;label=Last%20Commit" alt="Last Commit">
+   <a href="https://github.com/thewebwitch3/airgead-investment-calculator/commits">
+      <img src="https://img.shields.io/github/last-commit/thewebwitch3/airgead-investment-calculator?style=for-the-badge&amp;logo=git&amp;label=Last%20Commit" alt="Last Commit">
    </a> 
-   <a href="https://github.com/apursley2012/airgead-investment-calculator">
-      <img src="https://img.shields.io/github/repo-size/apursley2012/airgead-investment-calculator?style=for-the-badge&amp;logo=github&amp;label=Repo%20Size" alt="Repo Size">
+   <a href="https://github.com/thewebwitch3/airgead-investment-calculator">
+      <img src="https://img.shields.io/github/repo-size/thewebwitch3/airgead-investment-calculator?style=for-the-badge&amp;logo=github&amp;label=Repo%20Size" alt="Repo Size">
    </a>
-   <a href="https://github.com/apursley2012/airgead-investment-calculator">
-      <img src="https://img.shields.io/github/languages/top/apursley2012/airgead-investment-calculator?style=for-the-badge&amp;label=Top%20Language" alt="Top Language">
+   <a href="https://github.com/thewebwitch3/airgead-investment-calculator">
+      <img src="https://img.shields.io/github/languages/top/thewebwitch3/airgead-investment-calculator?style=for-the-badge&amp;label=Top%20Language" alt="Top Language">
    </a>
 </p>
 
@@ -41,7 +41,7 @@ Date: August 2026
 
 <p><strong>An investment-growth calculator that compares compound-interest outcomes with and without monthly deposits, shows year-by-year results, and lets users explore and save planning scenarios.</strong></p>
 
-<p><a href="https://apursley2012.github.io/airgead-investment-calculator/">Open the live project</a> · <a href="https://github.com/apursley2012/airgead-investment-calculator">View the repository</a> · <a href="https://github.com/apursley2012/airgead-investment-calculator/issues/new/choose">Report an issue or request an addition</a></p>
+<p><a href="https://thewebwitch3.github.io/airgead-investment-calculator/">Open the live project</a> · <a href="https://github.com/thewebwitch3/airgead-investment-calculator">View the repository</a> · <a href="https://github.com/thewebwitch3/airgead-investment-calculator/issues/new/choose">Report an issue or request an addition</a></p>
 
 </div>
 
@@ -171,9 +171,9 @@ These two screenshots show the original C++ console program and its annual balan
 
 - **Calculate compound growth from user-supplied investment inputs**
 - **Compare balances with and without monthly deposits**
-- **Include year-by-year report tables for ending balances and interest (the live Results page currently has a JavaScript import issue)**
+- **Include year-by-year report tables for ending balances and interest**
 - **Validate calculator inputs before producing results**
-- **Save planning scenarios in browser storage (the current Results-page import issue blocks its save control until fixed)**
+- **Save planning scenarios in browser storage**
 - **Reopen or delete saved plans**
 - **Provide a How It Works explanation, case study, and articles**
 - **Run the browser version on static GitHub Pages hosting; the original C++ application runs separately**
@@ -209,7 +209,7 @@ These two screenshots show the original C++ console program and its annual balan
 
 Open the published project here:
 
-[https://apursley2012.github.io/airgead-investment-calculator/](https://apursley2012.github.io/airgead-investment-calculator/)
+[https://thewebwitch3.github.io/airgead-investment-calculator/](https://thewebwitch3.github.io/airgead-investment-calculator/)
 
 </details>
 
@@ -250,7 +250,7 @@ For the static/public portion, keep `index.html` at the repository root, use rel
 <details open>
 <summary><h2><strong>Usage 🧭</strong></h2></summary>
 
-On Calculator, enter the starting balance, monthly deposit, annual interest rate, and years to see the live projection. Compare lets me test two sets of assumptions. Saved Plans stores named scenarios in the current browser and lets me reopen or delete them. Results is intended to display annual tables, charts, and export controls, but its current live JavaScript import is broken (see Project Scope and Limitations).
+On Calculator, enter the starting balance, monthly deposit, annual interest rate, and years to see the live projection. Compare lets me test two sets of assumptions. Saved Plans stores named scenarios in the current browser and lets me reopen or delete them. Results displays annual tables and charts and provides controls to save plans and export CSV reports.
 
 </details>
 
@@ -273,7 +273,7 @@ On Calculator, enter the starting balance, monthly deposit, annual interest rate
 | `index.html`                                 | Homepage with the Airgead Banking hero image, short feature cards, and links to the calculator, calculation guide, and case study.                                                                             |
 | `404.html`                                   | Custom not-found message with home/calculator links and a script that resolves GitHub Pages repository subpaths for missing URLs.                                                                              |
 | `pages/calculator.html`                      | Starting balance, monthly deposit, annual rate, and years controls, populated by JavaScript; live projected totals and **View Details** form.                                                                  |
-| `pages/results.html`                         | Markup for projected balances, total principal, total interest, the growth chart, two annual report tables, **Save Plan**, and **Export CSV**. Its controller currently has an unresolved report-table import. |
+| `pages/results.html`                         | Markup for projected balances, total principal, total interest, the growth chart, two annual report tables, **Save Plan**, and **Export CSV**. |
 | `pages/compare.html`                         | Two independent sets of investment inputs, final balance summaries, and a chart dividing each result into contributed principal and interest.                                                                  |
 | `pages/saved-plans.html`                     | Container populated with validated saved-plan cards, including **View Results** and confirmed **Delete** actions; an empty state links back to Calculator.                                                     |
 | `pages/how-it-works.html`                    | Step-by-step explanation of input assumptions, deposit-before-interest monthly compounding, annual results, comparison, and browser-local saving.                                                              |
@@ -322,7 +322,7 @@ The site shares UI behavior without moving ordinary article or page copy into la
 | `js/components/page-header.js`       | Builds repeated eyebrow, heading, and introductory text from attributes on individual page elements.                                                                               |
 | `js/components/investment-fields.js` | Produces labeled starting balance, monthly deposit, annual rate, and years inputs for Calculator and both Compare scenarios.                                                       |
 | `js/components/plan-card.js`         | Builds saved-plan cards using text nodes for user-supplied names, plus date, balance, open, and delete controls.                                                                   |
-| `js/components/report-table.js`      | **Current repository issue:** contains a duplicate of `plan-card.js` instead of the expected `renderReportTables()` export. The Results controller depends on that missing export. |
+| `js/components/report-table.js`      | Legacy duplicate of the saved-plan card module; no longer imported by the Results controller. |
 | `js/components/toast.js`             | Creates an accessible live-status region and displays brief feedback such as save or storage-error messages.                                                                       |
 
 **Calculation, data, and page controllers**
@@ -335,7 +335,7 @@ The site shares UI behavior without moving ordinary article or page copy into la
 | `js/lib/plan-storage.js`  | Reads/writes current calculations and saved plans, rejects invalid records, recalculates stored results to check integrity, and manages plan IDs.           |
 | `js/pages/calculator.js`  | Connects form inputs to the live calculation, handles invalid projections, animates the displayed total, and saves a calculation before Results navigation. |
 | `js/pages/compare.js`     | Reads Scenario A/B forms independently, recalculates totals, displays input errors, and redraws the comparison chart.                                       |
-| `js/pages/results.js`     | Populates balances and yearly rows, draws the growth chart, and handles plan saving and CSV export; currently blocked by the report-table import mismatch.  |
+| `js/pages/results.js`     | Populates balances and yearly rows, draws the growth chart, and handles plan saving and CSV export.  |
 | `js/pages/saved-plans.js` | Loads valid plans, renders cards/empty state, reopens saved inputs, confirms deletion, and refreshes on another tab's storage changes.                      |
 | `js/pages/login.js`       | Handles demonstration sign-in by setting a temporary `sessionStorage` indicator and navigating to Saved Plans without saving credentials.                   |
 
@@ -499,7 +499,7 @@ The C++ program generates console tables. The browser application implements the
 - **Static-only hosting:** No backend, bank integration, protected account, remote database, or server-side calculations.
 - **Local storage:** Saved plans are available only in the same browser profile; clearing site data can remove them. The demo sign-in indicator is not authentication.
 - **Browser-dependent features:** JavaScript and browser storage must be available for calculation history and plan management. CSV export creates a local download.
-- **Current report-table source mismatch:** As of the November 2026 source check, `js/components/report-table.js` duplicates the saved-plan card module and lacks `renderReportTables()`, which `js/pages/results.js` imports. This needs a code correction before the Results workflow can be verified as functional.
+- **Results workflow verification:** The invalid report-table import and call were removed from `js/pages/results.js`. The controller uses its existing annual-row renderer. Live browser regression testing of charts, saving, reopening, and CSV export remains pending.
 - **Incorrect Terms page:** `pages/terms.html` currently contains Saved Plans markup rather than Terms of Use. The proprietary license remains available at `LICENSE`, but the public Terms page needs its own correct content.
 - **Testing boundaries:** Source review and inspecting accessible published pages do not establish cross-browser, end-to-end, or WCAG certification. The original C++ source has deterministic regression tests in `Original/tests/`, while no root-level Node test suite was verified in the live branch.
 
@@ -566,9 +566,9 @@ Copyright © 2026 Alysha Pursley. The repository has a proprietary [`LICENSE`](L
 <details open>
 <summary><h2><strong>Important Links 🔗</strong></h2></summary>
 
-- **Live Project:** [https://apursley2012.github.io/airgead-investment-calculator/](https://apursley2012.github.io/airgead-investment-calculator/)
-- **Repository:** [https://github.com/apursley2012/airgead-investment-calculator](https://github.com/apursley2012/airgead-investment-calculator)
-- **Issues / Requests:** [https://github.com/apursley2012/airgead-investment-calculator/issues/new/choose](https://github.com/apursley2012/airgead-investment-calculator/issues/new/choose)
+- **Live Project:** [https://thewebwitch3.github.io/airgead-investment-calculator/](https://thewebwitch3.github.io/airgead-investment-calculator/)
+- **Repository:** [https://github.com/thewebwitch3/airgead-investment-calculator](https://github.com/thewebwitch3/airgead-investment-calculator)
+- **Issues / Requests:** [https://github.com/thewebwitch3/airgead-investment-calculator/issues/new/choose](https://github.com/thewebwitch3/airgead-investment-calculator/issues/new/choose)
 
 </details>
 
