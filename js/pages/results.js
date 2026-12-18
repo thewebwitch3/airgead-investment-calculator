@@ -18,9 +18,6 @@ import {
 import { downloadCsv } from '../lib/csv-export.js';
 import { drawGrowthChart } from '../lib/charts.js';
 import { toast } from '../components/toast.js';
-import { renderReportTables } from '../components/report-table.js';
-
-renderReportTables();
 
 function initializeResultsPage() {
   const data = getCurrentCalculation();
