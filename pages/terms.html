@@ -1,47 +1,50 @@
-<!doctype html>
+<!DOCTYPE html>
 <!--
   +----------------------------------------------------------------------------+
   | Airgead Investment Calculator                                              |
-  | Purpose: Provides the browser-local saved-plan list and controls for       |
-  |          reopening or deleting stored scenarios.                           |
+  | Purpose: Explains the educational site’s permitted use and limitations.    |
   | Author: Alysha Pursley                                                     |
   | Copyright (c) 2026 Alysha Pursley.                                         |
   +----------------------------------------------------------------------------+
 -->
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta
-      http-equiv="Content-Security-Policy"
-      content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'"
-    />
-    <meta name="referrer" content="strict-origin-when-cross-origin" />
-    <meta content="width=device-width,initial-scale=1" name="viewport" />
-    <meta content="Alysha Pursley" name="author" />
-    <meta
-      content="Review investment scenarios saved locally in this browser."
-      name="description"
-    />
-    <title>Saved Plans | Airgead</title>
-    <link href="../css/shared.css" rel="stylesheet" />
-    <link href="../css/pages/saved-plans.css" rel="stylesheet" />
-  </head>
-  <body>
-    <div class="site-shell" data-shell="">
-      <main id="main-content" tabindex="-1" class="site-main">
-        <div
-          class="wrap page-head"
-          data-page-header=""
-          data-eyebrow="Local plan storage"
-          data-title="Saved plans."
-          data-description="Your saved plans stay in this browser. They are not linked to an account or shared across devices."
-        ></div>
-        <section class="wrap section section-flush-top">
-          <div class="saved-grid" id="plans"></div>
-        </section>
-      </main>
-    </div>
-    <script src="../js/components/shell.js" type="module"></script>
-    <script src="../js/pages/saved-plans.js" type="module"></script>
-  </body>
+<head>
+<meta charset="utf-8"/>
+<meta content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'" http-equiv="Content-Security-Policy"/>
+<meta content="strict-origin-when-cross-origin" name="referrer"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="Alysha Pursley" name="author"/>
+<meta content="Scope, limitations, and permitted use of the Airgead educational calculator." name="description"/>
+<title>Terms of Use | Airgead</title>
+<link href="../css/shared.css" rel="stylesheet"/>
+</head>
+<body>
+<div class="site-shell" data-shell="">
+<main class="site-main" id="main-content" tabindex="-1">
+<section class="wrap page-head content-page" data-description="Scope, limitations, and permitted use of the Airgead educational calculator." data-eyebrow="Legal information" data-page-header="" data-title="Terms of use.">
+</section>
+<section class="wrap section content-page section-flush-top">
+<article class="card prose-card">
+<h2>Purpose of the website</h2>
+<p>Airgead is an educational investment-growth calculator and software portfolio project. It is not a bank, brokerage, investment adviser, or financial planning service. Using the site does not establish a professional or advisory relationship.</p>
+<p>You are responsible for evaluating the assumptions you enter and checking information independently before making financial decisions.</p>
+<h2>How to interpret projections</h2>
+<p>The calculator applies an assumed constant annual rate through monthly compounding. Actual investments may experience losses, changing returns, fees, taxes, inflation, and withdrawals that the model does not represent.</p>
+<p>Every result is illustrative. The author does not guarantee a projected balance or represent that it will match the terms or performance of a real financial account.</p>
+<h2>Demo sign-in and saved plans</h2>
+<p>The sign-in screen is a demonstration and does not authenticate users. Current calculations and saved plans remain in browser storage and may be deleted when site data is cleared. Do not use the site to store confidential account information.</p>
+<p>CSV export creates a file on your device. Review the downloaded data and take appropriate care with any information you add or share.</p>
+<h2>Copyright and permissions</h2>
+<p>Unless a separate license grants additional permissions, the original code, writing, and artwork are protected by copyright © 2026 Alysha Pursley. Making the repository or website publicly accessible does not automatically grant permission to reuse the material.</p>
+<p>Third-party fonts are subject to their own licenses. See THIRD_PARTY_NOTICES.md and LICENSE in the project files for the relevant notices and permissions.</p>
+<h2>Website availability and updates</h2>
+<p>The site is provided for educational use without a guarantee of continuous availability, error-free operation, or suitability for a particular financial decision. Content and functionality may change as the project develops.</p>
+<p>These terms do not override rights that cannot lawfully be excluded. Any commercial or public deployment should receive legal review appropriate to its actual operation.</p>
+</article>
+</section>
+</main>
+</div>
+<script src="../js/components/shell.js" type="module">
+</script>
+</body>
 </html>
