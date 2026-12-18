@@ -13,9 +13,11 @@ import {
   getSavedPlans,
   SAVED_PLANS_STORAGE_KEY,
   saveCurrentCalculation,
-  setSavedPlans,
+  setSavedPlans
 } from '../lib/plan-storage.js';
-import { toast } from '../components/toast.js';
+import {
+  toast
+} from '../components/toast.js';
 import { createPlanCard } from '../components/plan-card.js';
 
 const plansContainer = document.querySelector('#plans');
@@ -37,13 +39,13 @@ function deletePlan(planId) {
   }
 
   const plans = getSavedPlans();
-  if (!plans.some((plan) => plan.id === planId)) {
+  if (!plans.some(plan => plan.id === planId)) {
     renderPlans();
     toast('That plan no longer exists');
     return;
   }
 
-  const remainingPlans = plans.filter((plan) => plan.id !== planId);
+  const remainingPlans = plans.filter(plan => plan.id !== planId);
   if (!setSavedPlans(remainingPlans)) {
     toast('Unable to remove plan: browser storage is unavailable');
     return;
@@ -52,6 +54,7 @@ function deletePlan(planId) {
   renderPlans();
   toast('Plan removed');
 }
+
 
 function renderPlans() {
   const plans = getSavedPlans();
@@ -77,11 +80,11 @@ function renderPlans() {
     return;
   }
 
-  plans.forEach((plan) => {
+  plans.forEach(plan => {
     plansContainer.appendChild(
       createPlanCard(plan, {
         onOpen: openPlan,
-        onDelete: deletePlan,
+        onDelete: deletePlan
       })
     );
   });
@@ -90,7 +93,7 @@ function renderPlans() {
 renderPlans();
 
 // A second tab can change browser-local plans while this view is open.
-window.addEventListener('storage', (event) => {
+window.addEventListener('storage', event => {
   if (event.key === SAVED_PLANS_STORAGE_KEY) {
     renderPlans();
   }
