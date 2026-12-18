@@ -9,13 +9,15 @@
   +----------------------------------------------------------------------------+
 */
 
-import { toast } from '../components/toast.js';
+import {
+  toast
+} from '../components/toast.js';
 
 const loginForm = document.querySelector('#loginForm');
 let redirectScheduled = false;
 
 // Demo sign-in is not authentication; retain no submitted credentials.
-loginForm.addEventListener('submit', (event) => {
+loginForm.addEventListener('submit', event => {
   event.preventDefault();
   if (redirectScheduled) return;
 
