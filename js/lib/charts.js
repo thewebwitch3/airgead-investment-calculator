@@ -58,27 +58,18 @@ function drawResponsiveLegend(ctx, width, items) {
   ctx.font = '600 12px Inter, sans-serif';
 
   if (compact) {
-    const longest = Math.max(
-      ...items.map((item) => ctx.measureText(item.label).width)
-    );
+    const longest = Math.max(...items.map(item => ctx.measureText(item.label).width));
     const groupWidth = longest + 47;
     const startX = Math.max(12, (width - groupWidth) / 2);
 
     items.forEach((item, index) => {
-      drawLegendItem(
-        ctx,
-        startX,
-        12 + index * 24,
-        item.color,
-        item.label,
-        item.type
-      );
+      drawLegendItem(ctx, startX, 12 + index * 24, item.color, item.label, item.type);
     });
 
     return 66;
   }
 
-  const widths = items.map((item) => ctx.measureText(item.label).width + 55);
+  const widths = items.map(item => ctx.measureText(item.label).width + 55);
   const totalWidth = widths.reduce((sum, itemWidth) => sum + itemWidth, 0);
   let x = Math.max(12, (width - totalWidth) / 2);
 
@@ -127,7 +118,7 @@ export function drawGrowthChart(canvas, rows) {
 
   const legendBottom = drawResponsiveLegend(ctx, w, [
     { color: '#0f5132', label: 'With monthly deposits', type: 'line' },
-    { color: '#63756c', label: 'Without deposits', type: 'line' },
+    { color: '#63756c', label: 'Without deposits', type: 'line' }
   ]);
 
   const left = w < 420 ? 50 : 64;
@@ -136,13 +127,9 @@ export function drawGrowthChart(canvas, rows) {
   const bottom = h - 42;
   const innerWidth = Math.max(1, right - left);
   const innerHeight = Math.max(1, bottom - top);
-  const max =
-    Math.max(
-      ...rows.flatMap((row) => [row.withDeposits, row.withoutDeposits])
-    ) * 1.08 || 1;
-  const x = (index) =>
-    left + (rows.length === 1 ? 0 : index / (rows.length - 1)) * innerWidth;
-  const y = (value) => top + innerHeight - (value / max) * innerHeight;
+  const max = Math.max(...rows.flatMap(row => [row.withDeposits, row.withoutDeposits])) * 1.08 || 1;
+  const x = index => left + (rows.length === 1 ? 0 : index / (rows.length - 1)) * innerWidth;
+  const y = value => top + innerHeight - (value / max) * innerHeight;
 
   drawYAxis(ctx, { left, right, top, bottom, width: w }, max);
 
@@ -206,7 +193,7 @@ export function drawComparisonChart(canvas, data) {
 
   const legendBottom = drawResponsiveLegend(ctx, w, [
     { color: '#0f5132', label: 'Interest earned' },
-    { color: '#63756c', label: 'Total principal' },
+    { color: '#63756c', label: 'Total principal' }
   ]);
 
   const left = w < 420 ? 50 : 66;
@@ -215,30 +202,22 @@ export function drawComparisonChart(canvas, data) {
   const bottom = h - 62;
   const innerWidth = Math.max(1, right - left);
   const innerHeight = Math.max(1, bottom - top);
-  const maxBalance = Math.max(...data.map((item) => item.balance)) || 1;
+  const maxBalance = Math.max(...data.map(item => item.balance)) || 1;
   const axisMax = maxBalance * 1.22;
 
   drawYAxis(ctx, { left, right, top, bottom, width: w }, axisMax);
 
-  const barWidth = Math.min(
-    w < 420 ? 62 : 96,
-    innerWidth / (data.length * 2.5)
-  );
+  const barWidth = Math.min(w < 420 ? 62 : 96, innerWidth / (data.length * 2.5));
 
   data.forEach((item, index) => {
-    const centerX = left + (innerWidth * (index + 0.5)) / data.length;
+    const centerX = left + innerWidth * (index + 0.5) / data.length;
     const principalHeight = (item.principal / axisMax) * innerHeight;
     const interestHeight = (item.interest / axisMax) * innerHeight;
     const totalHeight = principalHeight + interestHeight;
     const barTop = bottom - totalHeight;
 
     ctx.fillStyle = '#63756c';
-    ctx.fillRect(
-      centerX - barWidth / 2,
-      bottom - principalHeight,
-      barWidth,
-      principalHeight
-    );
+    ctx.fillRect(centerX - barWidth / 2, bottom - principalHeight, barWidth, principalHeight);
 
     ctx.fillStyle = '#0f5132';
     ctx.fillRect(
