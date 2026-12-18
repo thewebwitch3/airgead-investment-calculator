@@ -9,22 +9,32 @@
   +----------------------------------------------------------------------------+
 */
 
-import { calculateCompoundInterest, money } from '../lib/calculator.js';
+import {
+  calculateCompoundInterest,
+  money
+} from '../lib/calculator.js';
 import { saveCurrentCalculation } from '../lib/plan-storage.js';
 
 import { renderInvestmentFields } from '../components/investment-fields.js';
 
-renderInvestmentFields(document.querySelector('[data-investment-fields]'));
+renderInvestmentFields(
+  document.querySelector('[data-investment-fields]')
+);
 
 const form = document.querySelector('#calculatorForm');
-const inputIds = ['startingBalance', 'monthlyDeposit', 'annualRate', 'years'];
+const inputIds = [
+  'startingBalance',
+  'monthlyDeposit',
+  'annualRate',
+  'years'
+];
 const display = document.querySelector('#displayWith');
 
 let lastDisplayedValue = 0;
 let animationFrameId = null;
 
 function getInputs() {
-  const values = inputIds.map((id) => {
+  const values = inputIds.map(id => {
     const input = document.getElementById(id);
     if (!(input instanceof HTMLInputElement)) {
       throw new Error(`Missing calculator input: ${id}`);
@@ -60,7 +70,9 @@ function animateTo(target) {
     const progress = Math.min((now - begin) / duration, 1);
     const ease = 1 - Math.pow(1 - progress, 3);
 
-    display.textContent = money(start + (target - start) * ease);
+    display.textContent = money(
+      start + (target - start) * ease
+    );
 
     if (progress < 1) {
       animationFrameId = requestAnimationFrame(step);
@@ -89,30 +101,34 @@ function updatePreview() {
     display.textContent = 'Unavailable';
     document.querySelector('#withoutDeposits').textContent = 'Unavailable';
     document.querySelector('#difference').textContent = 'Unavailable';
-    document.querySelector('#noticeText').textContent = error.message;
+    document.querySelector('#noticeText').textContent =
+      error.message;
     return null;
   }
 
   const final = results[results.length - 1];
-  const difference = final.withDeposits - final.withoutDeposits;
+  const difference =
+    final.withDeposits - final.withoutDeposits;
 
   animateTo(final.withDeposits);
 
-  document.querySelector('#withoutDeposits').textContent = money(
-    final.withoutDeposits
-  );
-  document.querySelector('#difference').textContent = '+' + money(difference);
+  document.querySelector('#withoutDeposits').textContent =
+    money(final.withoutDeposits);
+  document.querySelector('#difference').textContent =
+    '+' + money(difference);
   document.querySelector('#noticeText').textContent =
     `You earn ${money(difference)} more by contributing monthly.`;
 
   return results;
 }
 
-inputIds.forEach((id) => {
-  document.getElementById(id).addEventListener('input', updatePreview);
+inputIds.forEach(id => {
+  document
+    .getElementById(id)
+    .addEventListener('input', updatePreview);
 });
 
-form.addEventListener('submit', (event) => {
+form.addEventListener('submit', event => {
   event.preventDefault();
 
   const inputs = getInputs();
@@ -127,12 +143,13 @@ form.addEventListener('submit', (event) => {
     return;
   }
 
-  const calculationSaved = saveCurrentCalculation(inputs, results);
+  const calculationSaved =
+    saveCurrentCalculation(inputs, results);
 
   if (!calculationSaved) {
     window.alert(
       'The calculation could not be saved in this browser. ' +
-        'Check browser storage settings and try again.'
+      'Check browser storage settings and try again.'
     );
     return;
   }
