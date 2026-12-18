@@ -16,13 +16,15 @@
  */
 export function downloadCsv(filename, rows) {
   const csv = rows
-    .map((row) =>
+    .map(row =>
       row
-        .map((value) => {
+        .map(value => {
           const text = String(value);
           // Spreadsheet programs may evaluate cells beginning with formula
           // operators. Preserve the value as text when exporting such input.
-          const safeText = /^[\s\uFEFF]*[=+@-]/u.test(text) ? "'" + text : text;
+          const safeText = /^[\s\uFEFF]*[=+@-]/u.test(text)
+            ? "'" + text
+            : text;
 
           return `"${safeText.replaceAll('"', '""')}"`;
         })
@@ -30,7 +32,10 @@ export function downloadCsv(filename, rows) {
     )
     .join('\n');
 
-  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+  const blob = new Blob(
+    [csv],
+    { type: 'text/csv;charset=utf-8;' }
+  );
   const url = URL.createObjectURL(blob);
   const link = document.createElement('a');
 
@@ -45,3 +50,4 @@ export function downloadCsv(filename, rows) {
     URL.revokeObjectURL(url);
   }
 }
+
