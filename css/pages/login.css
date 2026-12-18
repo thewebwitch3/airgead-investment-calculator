@@ -44,5 +44,5 @@
   margin: 0 0 16px;
   font-size: clamp(2rem, 4vw, 3.6rem);
   line-height: 1;
-  letter-spacing: -0.035em;
+  letter-spacing: -.035em;
 }
