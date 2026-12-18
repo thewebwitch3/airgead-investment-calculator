@@ -17,10 +17,8 @@ export function parseNumericInput(value, field) {
     throw new RangeError(`Enter a valid ${field}.`);
   }
 
-  if (
-    typeof value === 'string' &&
-    !/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(value.trim())
-  ) {
+  if (typeof value === 'string' &&
+    !/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(value.trim())) {
     throw new RangeError(`Enter a valid ${field}.`);
   }
 
@@ -34,9 +32,7 @@ export function parseNumericInput(value, field) {
 function roundCurrency(value) {
   const cents = Math.round((value + Number.EPSILON) * 100);
   if (!Number.isSafeInteger(cents)) {
-    throw new RangeError(
-      'Projected balances exceed the supported currency range.'
-    );
+    throw new RangeError('Projected balances exceed the supported currency range.');
   }
   return cents / 100;
 }
@@ -56,18 +52,12 @@ export function calculateCompoundInterest(inputs) {
     throw new RangeError('Investment inputs are required.');
   }
 
-  const startingBalance = Math.max(
-    0,
-    parseNumericInput(inputs.startingBalance, 'starting balance')
-  );
-  const monthlyDeposit = Math.max(
-    0,
-    parseNumericInput(inputs.monthlyDeposit, 'monthly deposit')
-  );
-  const annualRate = Math.max(
-    0,
-    parseNumericInput(inputs.annualRate, 'annual rate')
-  );
+  const startingBalance = Math.max(0,
+    parseNumericInput(inputs.startingBalance, 'starting balance'));
+  const monthlyDeposit = Math.max(0,
+    parseNumericInput(inputs.monthlyDeposit, 'monthly deposit'));
+  const annualRate = Math.max(0,
+    parseNumericInput(inputs.annualRate, 'annual rate'));
   const inputYears = parseNumericInput(inputs.years, 'number of years');
 
   if (!Number.isInteger(inputYears)) {
@@ -89,8 +79,8 @@ export function calculateCompoundInterest(inputs) {
       totalDeposits: roundCurrency(totalDeposits),
       interestEarned: 0,
       withDepositsYearlyInterest: 0,
-      withoutDepositsYearlyInterest: 0,
-    },
+      withoutDepositsYearlyInterest: 0
+    }
   ];
 
   for (let year = 1; year <= years; year += 1) {
@@ -101,29 +91,29 @@ export function calculateCompoundInterest(inputs) {
       // Contributions accrue interest in the same month they are made.
       withDeposits += monthlyDeposit;
 
-      const withDepositsMonthlyInterest = withDeposits * monthlyRate;
-      const withoutDepositsMonthlyInterest = withoutDeposits * monthlyRate;
+      const withDepositsMonthlyInterest =
+        withDeposits * monthlyRate;
+      const withoutDepositsMonthlyInterest =
+        withoutDeposits * monthlyRate;
 
       withDeposits += withDepositsMonthlyInterest;
       withoutDeposits += withoutDepositsMonthlyInterest;
       totalDeposits += monthlyDeposit;
 
-      withDepositsYearlyInterest += withDepositsMonthlyInterest;
-      withoutDepositsYearlyInterest += withoutDepositsMonthlyInterest;
+      withDepositsYearlyInterest +=
+        withDepositsMonthlyInterest;
+      withoutDepositsYearlyInterest +=
+        withoutDepositsMonthlyInterest;
     }
 
-    if (
-      ![
-        withDeposits,
-        withoutDeposits,
-        totalDeposits,
-        withDepositsYearlyInterest,
-        withoutDepositsYearlyInterest,
-      ].every(Number.isFinite)
-    ) {
-      throw new RangeError(
-        'Projected balances exceed the supported numeric range.'
-      );
+    if (![
+      withDeposits,
+      withoutDeposits,
+      totalDeposits,
+      withDepositsYearlyInterest,
+      withoutDepositsYearlyInterest
+    ].every(Number.isFinite)) {
+      throw new RangeError('Projected balances exceed the supported numeric range.');
     }
 
     rows.push({
@@ -132,10 +122,10 @@ export function calculateCompoundInterest(inputs) {
       withoutDeposits: roundCurrency(withoutDeposits),
       totalDeposits: roundCurrency(totalDeposits),
       interestEarned: roundCurrency(withDeposits - totalDeposits),
-      withDepositsYearlyInterest: roundCurrency(withDepositsYearlyInterest),
-      withoutDepositsYearlyInterest: roundCurrency(
-        withoutDepositsYearlyInterest
-      ),
+      withDepositsYearlyInterest:
+        roundCurrency(withDepositsYearlyInterest),
+      withoutDepositsYearlyInterest:
+        roundCurrency(withoutDepositsYearlyInterest)
     });
   }
 
@@ -147,9 +137,11 @@ export function calculateCompoundInterest(inputs) {
  * @param {number|string} value
  * @returns {string}
  */
-export const money = (value) =>
-  '$' +
-  (Number(value) || 0).toLocaleString(undefined, {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
-  });
+export const money = value =>
+  '$' + (Number(value) || 0).toLocaleString(
+    undefined,
+    {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2
+    }
+  );
