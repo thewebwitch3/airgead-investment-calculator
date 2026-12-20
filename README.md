@@ -589,6 +589,6 @@ The original application follows the Airgead Banking client scenario for Chada T
    
 ***Made with ❤️ and a bit of 🪄.***
 <br>
-**©️ 2026 Alysha Pursley (The Web Witch). All Rights Reserved.**
+**©️ 2026 Alysha Pursley. The Web Witch. All Rights Reserved.**
 
 </div>
